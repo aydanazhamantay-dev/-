@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Виртуалды зертхана — Балқу және қатаю | 8-сынып Физика</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2630;
+    --border: rgba(255,255,255,0.08);
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --blue: #58a6ff;
+    --blue-dim: #1f3a5f;
+    --teal: #3fb950;
+    --teal-dim: #1a3a22;
+    --amber: #d29922;
+    --amber-dim: #3d2d05;
+    --red: #f85149;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(88,166,255,0.15), transparent 70%);
+  }
+  header h1 {
+    font-size: 22px; font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  header p { font-size: 14px; color: #8b949e; font-weight: 600; }
+  .badge-header {
+    display: inline-block;
+    background: rgba(88,166,255,0.15);
+    color: var(--blue);
+    border: 1px solid rgba(88,166,255,0.3);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  main { padding: 24px 20px; max-width: 960px; margin: 0 auto; }
+
+  .grid-top { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 600px) { .grid-top { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .panel-title {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 14px;
+  }
+
+  select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px; font-weight: 600;
+    padding: 10px 14px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b949e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  select:focus { outline: none; border-color: var(--blue); }
+
+  .slider-group { margin-bottom: 6px; }
+  .slider-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .slider-label span:first-child { font-size: 13px; color: var(--text2); font-weight: 600; }
+  .slider-label span:last-child { font-size: 14px; font-weight: 700; color: var(--text); }
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--surface2);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--blue);
+    cursor: pointer;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 8px rgba(88,166,255,0.4);
+  }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .stat {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+  }
+  .stat .s-lbl { font-size: 11px; color: var(--text2); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .stat .s-val { font-size: 18px; font-weight: 800; }
+
+  .state-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 14px; font-weight: 700;
+    border: 1.5px solid;
+    margin-bottom: 14px;
+    transition: all 0.3s;
+  }
+  .state-badge .dot { width: 8px; height: 8px; border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+  .s-solid { background: var(--blue-dim); color: var(--blue); border-color: rgba(88,166,255,0.3); }
+  .s-solid .dot { background: var(--blue); }
+  .s-liquid { background: var(--teal-dim); color: var(--teal); border-color: rgba(63,185,80,0.3); }
+  .s-liquid .dot { background: var(--teal); }
+  .s-mixed { background: var(--amber-dim); color: var(--amber); border-color: rgba(210,153,34,0.3); }
+  .s-mixed .dot { background: var(--amber); }
+
+  .vis-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .vis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .vis-grid { grid-template-columns: 1fr; } }
+  .canvas-wrap { text-align: center; }
+  .canvas-wrap p { font-size: 12px; color: var(--text2); margin-top: 8px; font-weight: 600; }
+  canvas { border-radius: var(--radius-sm); border: 1px solid var(--border); display: block; margin: 0 auto; }
+
+  .phase-track { margin-top: 14px; }
+  .phase-track-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; color: var(--text2); font-weight: 600; }
+  .phase-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 3px; background: var(--surface2); padding: 0; }
+  .phase-seg { height: 100%; border-radius: 5px; transition: flex 0.5s cubic-bezier(.4,0,.2,1); }
+
+  .formula-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .formula-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-family: 'Fira Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--blue);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .formula-box strong { color: var(--amber); }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 480px) { .metrics { grid-template-columns: 1fr 1fr; } }
+  .metric-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .metric-card .mc-lbl { font-size: 11px; color: var(--text2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .metric-card .mc-val { font-size: 20px; font-weight: 800; }
+
+  .info-panel {
+    background: linear-gradient(135deg, #0f2027 0%, #1a2f3f 100%);
+    border: 1px solid rgba(88,166,255,0.2);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #c9d1d9;
+    margin-bottom: 14px;
+  }
+  .info-panel strong { color: var(--blue); }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { background: var(--surface2); color: var(--text2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11px; padding: 10px 14px; text-align: left; }
+  .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr.active-row td { background: rgba(88,166,255,0.08); color: var(--blue); font-weight: 700; }
+  .data-table .highlight { color: var(--amber); font-weight: 700; font-family: 'Fira Mono', monospace; }
+
+  footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text2); border-top: 1px solid var(--border); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge-header">8-СЫНЫП · ФИЗИКА</div>
+  <h1>🔬 Виртуалды зертхана</h1>
+  <p>Қатты денелердің балқуы және қатаюы · Балқу температурасы · Меншікті балқу жылуы</p>
+</header>
+
+<style>
+  .guide-block { background: #fff; color: #1a1a2e; border-radius: var(--radius); padding: 22px 24px; margin: 20px auto; max-width: 960px; margin-bottom: 0; }
+  .guide-block .g-title { font-size: 15px; font-weight: 800; color: #1a1a2e; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .guide-block .g-desc { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 16px; border-left: 3px solid #58a6ff; padding-left: 12px; }
+  .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){ .guide-grid { grid-template-columns: 1fr; } }
+  .guide-section { background: #f5f7fa; border-radius: 10px; padding: 14px 16px; }
+  .guide-section h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #185FA5; margin-bottom: 10px; }
+  .guide-section ol, .guide-section ul { padding-left: 18px; }
+  .guide-section li { font-size: 13px; color: #333; line-height: 1.8; }
+  .guide-section ul li { list-style: disc; }
+  .q-list { counter-reset: qcount; padding-left: 0 !important; }
+  .q-list li { counter-increment: qcount; list-style: none !important; padding-left: 0; margin-bottom: 6px; font-size: 13px; color: #333; }
+  .q-list li::before { content: counter(qcount) ". "; font-weight: 700; color: #185FA5; }
+  .answer-box { width: 100%; margin-top: 10px; border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-family: 'Nunito', sans-serif; color: #1a1a2e; resize: vertical; min-height: 80px; background: #fff; }
+  .answer-box:focus { outline: none; border-color: #58a6ff; }
+</style>
+
+<div class="guide-block">
+  <div class="g-title">🎯 Зертханалық жұмыс мақсаты</div>
+  <div class="g-desc">Бұл виртуалды зертханада әртүрлі заттарды қыздыру арқылы балқу температурасын, меншікті балқу жылуын және молекулалардың күй өзгерісіндегі қозғалысын бақылаймыз.</div>
+  <div class="guide-grid">
+    <div class="guide-section">
+      <h3>📋 Жұмыс қадамдары</h3>
+      <ol>
+        <li>Зат таңдаңыз (мыс: Мұз)</li>
+        <li>Масса мөлшерін белгілеңіз</li>
+        <li>Температура слайдерін баяу жылжытыңыз</li>
+        <li>Заттың күйі қалай өзгеретінін бақылаңыз</li>
+        <li>Q = λ · m формуласы бойынша жылу мөлшерін тіркеңіз</li>
+        <li>Басқа затпен қайталаңыз, нәтижелерді салыстырыңыз</li>
+      </ol>
+    </div>
+    <div class="guide-section">
+      <h3>❓ Тапсырма сұрақтары</h3>
+      <ul class="q-list">
+        <li>Балқу кезінде температура неліктен өзгермейді?</li>
+        <li>Меншікті балқу жылуы λ нені білдіреді?</li>
+        <li>Қай зат балқуға ең көп жылу қажет етеді?</li>
+        <li>Молекулалар қатты және сұйық күйде қалай қозғалады?</li>
+      </ul>
+      <textarea class="answer-box" placeholder="Жауаптарыңызды осында жазыңыз..."></textarea>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfmlNpWn5FHXcV9HQh35NWEA_flQxcbFEh0ywp_FRTfyk7QAw/viewform" target="_blank" style="display:block;margin-top:12px;background:#185FA5;color:#fff;text-align:center;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;">📝 Жауаптарды Google Forms-қа жіберу ↗</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- Top controls -->
+  <div class="grid-top">
+    <div class="panel">
+      <div class="panel-title">Зат & Параметрлер</div>
+      <select id="substance">
+        <option value="ice">🧊 Мұз (су) — 0 °C</option>
+        <option value="wax">🕯️ Парафин — 55 °C</option>
+        <option value="tin">⚙️ Қалайы — 232 °C</option>
+        <option value="lead">🔩 Қорғасын — 327 °C</option>
+        <option value="iron">🏗️ Темір — 1538 °C</option>
+      </select>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Температура</span>
+          <span id="temp-out" style="color: var(--red);">20 °C</span>
+        </div>
+        <input type="range" id="temp" min="-50" max="150" step="1" value="20">
+      </div>
+      <div style="height:12px;"></div>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Масса</span>
+          <span id="mass-out" style="color: var(--teal);">500 г</span>
+        </div>
+        <input type="range" id="mass" min="100" max="2000" step="100" value="500">
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Күйі</div>
+      <span class="state-badge s-solid" id="state-badge">
+        <span class="dot"></span>
+        <span id="state-text">Қатты күй</span>
+      </span>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="s-lbl">Балқу т-расы</div>
+          <div class="s-val" id="melt-val" style="color:var(--amber);">0 °C</div>
+        </div>
+        <div class="stat">
+          <div class="s-lbl">λ (кДж/кг)</div>
+          <div class="s-val" id="lambda-val" style="color:var(--blue);">334</div>
+        </div>
+        <div class="stat">
+          <div class="s-lbl">Ағымдағы °C</div>
+          <div class="s-val" id="cur-temp" style="color:var(--red);">20</div>
+        </div>
+        <div class="stat">
+          <div class="s-lbl">Масса (кг)</div>
+          <div class="s-val" id="mass-kg" style="color:var(--teal);">0.50</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visualization -->
+  <div class="vis-panel">
+    <div class="panel-title">Визуализация</div>
+    <div class="vis-grid">
+      <div class="canvas-wrap">
+        <canvas id="beaker" width="220" height="220"></canvas>
+        <p>Ыдыстағы зат</p>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="particle" width="220" height="220"></canvas>
+        <p>Молекулалар қозғалысы</p>
+      </div>
+    </div>
+    <div class="phase-track" style="margin-top:16px;">
+      <div class="phase-track-label">
+        <span>Қатты</span><span>Балқу / Қатаю</span><span>Сұйық</span>
+      </div>
+      <div class="phase-bar">
+        <div class="phase-seg" id="seg-s" style="background:#58a6ff; flex:1;"></div>
+        <div class="phase-seg" id="seg-m" style="background:#d29922; flex:0.01;"></div>
+        <div class="phase-seg" id="seg-l" style="background:#3fb950; flex:0.01;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formula -->
+  <div class="formula-panel">
+    <div class="panel-title">Меншікті балқу жылуы — Есептеу</div>
+    <div class="formula-box">
+      Q = λ · m &nbsp;=&nbsp; <strong id="formula-detail">334 × 0.50 = 167 кДж</strong>
+    </div>
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="mc-lbl">λ — меншікті балқу жылуы</div>
+        <div class="mc-val" style="color:var(--blue);" id="m-lambda">334 кДж/кг</div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-lbl">m — масса</div>
+        <div class="mc-val" style="color:var(--teal);" id="m-mass">0.50 кг</div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-lbl">Q — жылу мөлшері</div>
+        <div class="mc-val" style="color:var(--amber);" id="m-q">167 кДж</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="info-panel" id="info-box">
+    Затты таңдап, температура слайдерін жылжытыңыз.
+  </div>
+
+  <!-- Data table -->
+  <div class="panel">
+    <div class="panel-title">Заттардың балқу температурасы мен меншікті балқу жылуы</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Зат</th>
+          <th>Балқу т-расы (°C)</th>
+          <th>λ (кДж/кг)</th>
+          <th>Жіктелімі</th>
+        </tr>
+      </thead>
+      <tbody id="data-tbody">
+        <tr data-key="ice">
+          <td>Мұз (су)</td>
+          <td class="highlight">0</td>
+          <td class="highlight">334</td>
+          <td>Молекулалық</td>
+        </tr>
+        <tr data-key="wax">
+          <td>Парафин</td>
+          <td class="highlight">55</td>
+          <td class="highlight">150</td>
+          <td>Органикалық</td>
+        </tr>
+        <tr data-key="tin">
+          <td>Қалайы</td>
+          <td class="highlight">232</td>
+          <td class="highlight">58.9</td>
+          <td>Металл</td>
+        </tr>
+        <tr data-key="lead">
+          <td>Қорғасын</td>
+          <td class="highlight">327</td>
+          <td class="highlight">24.7</td>
+          <td>Металл</td>
+        </tr>
+        <tr data-key="iron">
+          <td>Темір</td>
+          <td class="highlight">1538</td>
+          <td class="highlight">272</td>
+          <td>Металл</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  8-сынып Физика · Виртуалды зертхана · Q = λ · m
+</footer>
+
+<script>
+const subs = {
+  ice:  { name:'Мұз (су)',  melt:0,    lambda:334,  max:100,  sc:'#B5D4F4', lc:'#378ADD', mc:'#85B7EB' },
+  wax:  { name:'Парафин',  melt:55,   lambda:150,  max:150,  sc:'#FAC775', lc:'#EF9F27', mc:'#d29922' },
+  tin:  { name:'Қалайы',   melt:232,  lambda:58.9, max:400,  sc:'#9FE1CB', lc:'#1D9E75', mc:'#3fb950' },
+  lead: { name:'Қорғасын', melt:327,  lambda:24.7, max:500,  sc:'#B4B2A9', lc:'#888780', mc:'#58a6ff' },
+  iron: { name:'Темір',    melt:1538, lambda:272,  max:1700, sc:'#D3D1C7', lc:'#D85A30', mc:'#f85149' },
+};
+
+let particles = [];
+function initParts(n=40) {
+  particles = Array.from({length:n}, () => ({
+    x: 15 + Math.random()*190,
+    y: 15 + Math.random()*190,
+    vx: (Math.random()-.5)*2,
+    vy: (Math.random()-.5)*2,
+    phase: 0
+  }));
+}
+initParts();
+
+function getPhase(t, melt) {
+  if (t < melt-1) return 'solid';
+  if (t > melt+1) return 'liquid';
+  return 'mixed';
+}
+
+function update() {
+  const key = document.getElementById('substance').value;
+  const sub = subs[key];
+  const temp = parseInt(document.getElementById('temp').value);
+  const mass = parseInt(document.getElementById('mass').value);
+
+  const trange = document.getElementById('temp');
+  trange.max = sub.max;
+  if (temp > sub.max) { trange.value = sub.max; }
+
+  const t = Math.min(temp, sub.max);
+  const phase = getPhase(t, sub.melt);
+  const massKg = (mass/1000).toFixed(2);
+  const Q = Math.round(sub.lambda * mass/1000);
+
+  document.getElementById('temp-out').textContent = t + ' °C';
+  document.getElementById('mass-out').textContent = mass + ' г';
+  document.getElementById('melt-val').textContent = sub.melt + ' °C';
+  document.getElementById('lambda-val').textContent = sub.lambda;
+  document.getElementById('cur-temp').textContent = t;
+  document.getElementById('mass-kg').textContent = massKg;
+
+  const badge = document.getElementById('state-badge');
+  const stateText = document.getElementById('state-text');
+  badge.className = 'state-badge';
+  if (phase==='solid') { badge.classList.add('s-solid'); stateText.textContent='Қатты күй'; }
+  else if (phase==='liquid') { badge.classList.add('s-liquid'); stateText.textContent='Сұйық күй'; }
+  else { badge.classList.add('s-mixed'); stateText.textContent='Балқу / Қатаю'; }
+
+  const sf = phase==='solid'?1: phase==='mixed'?.4:.01;
+  const mf = phase==='mixed'?.6:.01;
+  const lf = phase==='liquid'?1: phase==='mixed'?.4:.01;
+  document.getElementById('seg-s').style.flex = sf;
+  document.getElementById('seg-m').style.flex = mf;
+  document.getElementById('seg-l').style.flex = lf;
+
+  document.getElementById('formula-detail').textContent = `${sub.lambda} × ${massKg} = ${Q} кДж`;
+  document.getElementById('m-lambda').textContent = sub.lambda + ' кДж/кг';
+  document.getElementById('m-mass').textContent = massKg + ' кг';
+  document.getElementById('m-q').textContent = Q + ' кДж';
+
+  const infos = {
+    solid: `<strong>${sub.name}</strong> қатты күйде. Температура ${t} °C — балқу нүктесінен (${sub.melt} °C) төмен. Молекулалар торда тербеледі, орнынан қозғалмайды. Зат өз пішінін сақтайды.`,
+    liquid: `<strong>${sub.name}</strong> сұйық күйде. Температура ${t} °C — балқу нүктесінен (${sub.melt} °C) жоғары. Молекулалар еркін қозғалады. Зат ыдыстың пішінін қабылдайды.`,
+    mixed: `<strong>${sub.name}</strong> балқу/қатаю үдерісінде! Температура ${t} °C — балқу нүктесі. Қатты және сұйық фазалар қатар өмір сүреді. Балқуға қажет жылу: <strong>Q = λ·m = ${sub.lambda}×${massKg} = ${Q} кДж</strong>. Температура өзгермейді!`,
+  };
+  document.getElementById('info-box').innerHTML = infos[phase];
+
+  document.querySelectorAll('#data-tbody tr').forEach(r => {
+    r.classList.toggle('active-row', r.dataset.key === key);
+  });
+
+  drawBeaker(sub, phase, t);
+  scheduleParticles(sub, phase);
+}
+
+function drawBeaker(sub, phase, temp) {
+  const c = document.getElementById('beaker');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0,0,220,220);
+
+  ctx.strokeStyle = '#58a6ff';
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(45,18); ctx.lineTo(45,178); ctx.lineTo(175,178); ctx.lineTo(175,18);
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(32,18); ctx.lineTo(188,18); ctx.stroke();
+
+  const fH = 130, fY = 178-fH;
+
+  if (phase==='solid') {
+    ctx.fillStyle = sub.sc;
+    ctx.fillRect(48, fY, 124, fH);
+    for (let r=0;r<4;r++) for (let col=0;col<5;col++) {
+      ctx.beginPath();
+      ctx.arc(68+col*22, fY+20+r*28, 7, 0, Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,0.2)';
+      ctx.fill();
+    }
+    ctx.fillStyle='rgba(0,0,0,0.5)';
+    ctx.font='bold 14px Nunito'; ctx.textAlign='center';
+    ctx.fillText('ҚАТТЫ КҮЙ', 110, fY+fH/2+5);
+  } else if (phase==='liquid') {
+    ctx.fillStyle = sub.lc;
+    ctx.fillRect(48, fY, 124, fH);
+    for (let i=0;i<6;i++) {
+      ctx.beginPath();
+      ctx.arc(62+i*20, fY+12, 5, 0, Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,0.25)'; ctx.fill();
+    }
+    ctx.fillStyle='rgba(255,255,255,0.7)';
+    ctx.font='bold 14px Nunito'; ctx.textAlign='center';
+    ctx.fillText('СҰЙЫҚ КҮЙ', 110, fY+fH/2+5);
+  } else {
+    ctx.fillStyle = sub.lc;
+    ctx.fillRect(48, fY+fH/2, 124, fH/2);
+    ctx.fillStyle = sub.sc;
+    ctx.fillRect(48, fY, 124, fH/2);
+    ctx.strokeStyle='#d29922'; ctx.lineWidth=2;
+    ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(48,fY+fH/2); ctx.lineTo(172,fY+fH/2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#d29922';
+    ctx.font='bold 12px Nunito'; ctx.textAlign='center';
+    ctx.fillText('БАЛҚУ', 110, fY+fH/2+15);
+  }
+
+  const maxT = sub.melt * 1.3 + 100;
+  const norm = Math.min(1, Math.max(0, (temp+50)/(maxT+50)));
+  ctx.fillStyle='#1e2630'; ctx.fillRect(188,30,14,155);
+  ctx.strokeStyle='#58a6ff'; ctx.lineWidth=1; ctx.strokeRect(188,30,14,155);
+  const rh = Math.round(norm*145);
+  const tg = ctx.createLinearGradient(0,185-rh,0,185);
+  tg.addColorStop(0,'#58a6ff'); tg.addColorStop(1,'#f85149');
+  ctx.fillStyle=tg;
+  ctx.fillRect(189,185-rh,12,rh);
+  ctx.fillStyle='#8b949e'; ctx.font='10px Nunito'; ctx.textAlign='center';
+  ctx.fillText('°C',195,24);
+}
+
+let animId;
+function scheduleParticles(sub, phase) {
+  if (animId) cancelAnimationFrame(animId);
+  let t = 0;
+  function frame() {
+    const c = document.getElementById('particle');
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0,0,220,220);
+    ctx.fillStyle='#161b22'; ctx.fillRect(0,0,220,220);
+
+    const speed = phase==='solid'?0.6: phase==='mixed'?2.5:5;
+    const col = phase==='solid'?sub.sc: phase==='liquid'?sub.lc:sub.mc;
+
+    particles.forEach((p,i) => {
+      if (phase==='solid') {
+        const gx = 22+(i%6)*33, gy = 22+Math.floor(i/6)*33;
+        p.x = gx + Math.sin(t*2.8+i)*2.5;
+        p.y = gy + Math.cos(t*2.2+i*1.3)*2.5;
+      } else if (phase==='liquid') {
+        p.x += p.vx * speed;
+        p.y += p.vy * speed;
+        if (p.x<8||p.x>212) p.vx*=-1;
+        if (p.y<8||p.y>212) p.vy*=-1;
+      } else {
+        if (i<22) {
+          const gx = 22+(i%5)*38, gy = 115+Math.floor(i/5)*24;
+          p.x = gx + Math.sin(t*2.5+i)*3;
+          p.y = gy + Math.cos(t*2+i)*3;
+        } else {
+          p.x += p.vx*speed*0.5;
+          p.y += p.vy*speed*0.5;
+          p.y = Math.min(p.y, 105);
+          if (p.x<8||p.x>212) p.vx*=-1;
+          if (p.y<8||p.y>105) p.vy*=-1;
+        }
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 6, 0, Math.PI*2);
+      ctx.fillStyle = col; ctx.fill();
+      ctx.strokeStyle='rgba(0,0,0,0.2)'; ctx.lineWidth=0.5; ctx.stroke();
+    });
+
+    if (phase==='mixed') {
+      ctx.strokeStyle='rgba(210,153,34,0.4)'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(0,108); ctx.lineTo(220,108); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='rgba(210,153,34,0.7)';
+      ctx.font='10px Nunito'; ctx.textAlign='left';
+      ctx.fillText('Сұйық ↑', 5, 104);
+      ctx.fillText('Қатты ↓', 5, 122);
+    }
+
+    ctx.fillStyle='rgba(139,148,158,0.8)';
+    ctx.font='11px Nunito'; ctx.textAlign='center';
+    const lbl = phase==='solid'?'Торлы тербелу': phase==='liquid'?'Еркін қозғалыс':'Аралас күй';
+    ctx.fillText(lbl, 110, 214);
+
+    t += 0.04;
+    animId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+document.getElementById('substance').addEventListener('change', update);
+document.getElementById('temp').addEventListener('input', update);
+document.getElementById('mass').addEventListener('input', update);
+update();
+</script>
+</body>
+</html>
